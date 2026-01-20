@@ -1,0 +1,68 @@
+{
+    "name": "red-jasmine/socialite",
+    "description": "This is my package socialite",
+    "keywords": [
+        "RedJasmine",
+        "laravel",
+        "socialite"
+    ],
+    "homepage": "https://github.com/redjasmine/socialite",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Liushoukun",
+            "email": "liushoukun66@gmail.com",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "red-jasmine/support":  "^1.0",
+        "overtrue/laravel-socialite": "^4.1"
+    },
+    "require-dev": {
+    },
+    "autoload": {
+        "psr-4": {
+            "RedJasmine\\Socialite\\": "src/",
+            "RedJasmine\\Socialite\\Database\\Factories\\": "database/factories/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "RedJasmine\\Socialite\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": "@composer run prepare",
+        "prepare": "@php vendor/bin/testbench package:discover --ansi",
+        "analyse": "vendor/bin/phpstan analyse",
+        "test": "vendor/bin/pest",
+        "test-coverage": "vendor/bin/pest --coverage",
+        "format": "vendor/bin/pint"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "phpstan/extension-installer": true
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "RedJasmine\\Socialite\\SocialitePackageServiceProvider",
+                "RedJasmine\\Socialite\\Application\\SocialiteApplicationServiceProvider",
+                "RedJasmine\\Socialite\\Infrastructure\\SocialiteInfrastructureServiceProvider"
+            ],
+            "aliases": {
+                "Socialite": "RedJasmine\\Socialite\\Facades\\Socialite"
+            }
+        },
+        "branch-alias": {
+            "dev-master": "1.0.x-dev",
+            "dev-main": "1.0.x-dev",
+            "dev-develop": "1.0.x-dev"
+        }
+    },
+    "prefer-stable": true
+}
